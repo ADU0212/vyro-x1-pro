@@ -1,0 +1,6 @@
+__pycache__/
+model/parts.npz
+model/web.npz
+model/raw.glb
+packed/
+node_modules/
