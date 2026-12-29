@@ -1,12 +1,76 @@
 # VYRO X1 PRO
 
-*Precision in Every Move.* An interactive product site for a concept wireless mouse: a modelled and rendered product, a live 3D view, a click test, an aim test, a DPI simulator, a customiser and a demonstration store. Plain HTML, CSS and JavaScript, no build step.
+**Precision in Every Move.** An interactive 3D product site for a concept wireless gaming mouse.
 
-**Live site:** https://adu0212.github.io/vyro-x1-pro/
+### [Open the live site →](https://adu0212.github.io/vyro-x1-pro/)
 
-## Run it
+[![Moving preview: the mouse turns through its four colours, then comes apart into four layers](docs/images/preview.webp)](https://adu0212.github.io/vyro-x1-pro/)
+
+VYRO is a made-up brand, and this is a product page to play with, not only to scroll past. You can turn the mouse, take it apart, click its buttons, change its colour and light, put your name on it and go through a demo checkout. The mouse is an original design, modelled and rendered in Blender for this site.
+
+The site is plain HTML, CSS and JavaScript with no framework and no build step. It was built with the help of AI tools.
+
+## What you can do
+
+| Section | What happens |
+| --- | --- |
+| **Home** | Drag the mouse, or use the arrow keys, to turn it through 360 degrees |
+| **Design story** | The camera moves around a live 3D model as you scroll |
+| **Inside** | The mouse separates into four layers. Pick a part to light it up |
+| **Click Lab** | Press the mouse and hear three switch types. Then try the 5 second click test, the 15 second aim test, or the 800, 1200 and 1800 DPI steps |
+| **Customise** | Four colours, light effects with underglow, and a name engraved on the palm. Save the result as a share card, or view it on your desk in AR |
+| **Buy** | A bag that remembers your build, and a demo checkout that takes no payment |
+
+## Screenshots
+
+**Design story**
+
+![The black mouse close up on blue, beside the words Precision without hesitation](docs/images/story.webp)
+
+**Inside the mouse**
+
+![The mouse separated into four layers, with the battery, optical sensor and USB-C port labelled](docs/images/inside.webp)
+
+| Click speed test | DPI steps |
+| --- | --- |
+| ![Click Lab with the mouse seen from above beside the click speed test](docs/images/lab.webp) | ![Click Lab showing how far the cursor moves at 800 DPI](docs/images/dpi.webp) |
+| **Customise** | **Buy** |
+| ![The red mouse with a glowing underlight in the customiser](docs/images/customise.webp) | ![The buy section with the red mouse, price and quantity](docs/images/buy.webp) |
+
+**Performance**
+
+![Side view of the mouse with its height marked, beside the 49 gram weight](docs/images/performance.webp)
+
+**On a phone**
+
+| Home | Click Lab | Customise |
+| --- | --- | --- |
+| ![Home section at phone size](docs/images/phone-home.webp) | ![Click Lab at phone size](docs/images/phone-click-lab.webp) | ![Customiser at phone size](docs/images/phone-customise.webp) |
+
+## Built with
+
+- **HTML, CSS and JavaScript modules** for the whole site
+- **three.js** for the live 3D story and customiser
+- **Canvas** for the 360 degree turn, from 60 Blender renders per colour
+- **Web Audio** for the click sounds, with no sound files
+- **WebXR and USDZ** for AR on Android and iPhone
+- **Blender and Python** for the mouse model and its renders
+- **Playwright** for the browser tests
+
+## Test results
+
+| Lighthouse | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Mobile | 93 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
+
+Measured on a local server on 27 December 2026. The layout was checked at eight widths from 320 to 1920 pixels in Chrome. Safari, Firefox, real phones and AR on a real phone have not been tested yet. The [test report](docs/TEST_REPORT.md) has the details.
+
+## Run it on your computer
 
 ```
+git clone https://github.com/ADU0212/vyro-x1-pro.git
+cd vyro-x1-pro
 python -m http.server 8000 -d rebuild
 ```
 
