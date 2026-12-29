@@ -54,6 +54,7 @@ js = (f'<script>window.VYRO_STEP={step};window.VYRO_ASSETS={json.dumps(table, se
       f'<script type="importmap">{json.dumps({"imports": imports})}</script>\n<script type="module">import "vyro/main";</script>')
 html = re.sub(r'<script type="module" src="[^"]+"></script>', '', html)
 html = html.replace('</head>', f'<style>\n{css}\n</style>\n</head>').replace('</body>', js + '\n</body>')
+html = re.sub(r'<link rel="canonical"[^>]*>\n?', '', html)  # the live address has no meaning in a local file
 left = [m for m in re.findall(r'(?:src|href)="([^"#][^"]{0,80})', html.split('<script>window.VYRO_STEP')[0]) if not m.startswith('data:')]
 if left:
     sys.exit(f'Still points outside the file: {left}')

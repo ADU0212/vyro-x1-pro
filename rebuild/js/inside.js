@@ -10,7 +10,7 @@ const OPEN = [.01, .17], STEPS = [.25, .86], SHUT = [.88, .99];
 export function initInside() {
   const sec = document.querySelector('#inside'), list = document.querySelector('#parts'), box = document.querySelector('#assembly');
   list.innerHTML = product.parts.map((p, i) => `<button class="part" aria-pressed="false" data-i="${i}"><b>${p.name}</b><span><i>${p.text}</i></span></button>`).join('');
-  box.innerHTML = product.parts.map((p, i) => `<div class="layer" style="--i:${i}"><img alt="" width="1100" height="1100">${p.marks.map(([t, ...at], n) => { const [x, y] = spot(at); return `<div class="mark ${x < 45 ? 'l' : ''}" style="left:${x}%;top:${y}%;--n:${n}"><em>${t}</em></div>`; }).join('')}</div>`).join('');
+  box.innerHTML = product.parts.map((p, i) => `<div class="layer" style="--i:${i}"><img alt="" width="1100" height="1100">${p.marks.map(([t, ...at], n) => { const [x, y] = spot(at); return `<div class="mark ${x < 45 ? 'l' : x > 62 ? 'edge' : ''}" style="left:${x}%;top:${y}%;--n:${n}"><em>${t}</em></div>`; }).join('')}</div>`).join('');
   const rows = [...list.children], layers = [...box.children];
   const paintLayers = () => layers.forEach((l, i) => { l.firstChild.src = asset(product.assets.layer(state.finish, i)); });
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); paintLayers(); on('finish', paintLayers); } }, { rootMargin: '100%' }).observe(sec);
